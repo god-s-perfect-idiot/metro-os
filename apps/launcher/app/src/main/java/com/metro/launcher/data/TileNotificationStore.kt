@@ -14,10 +14,7 @@ object TileNotificationStore {
     /** Shell / overlay packages whose FGS notifications must never drive Start tiles. */
     val IgnoredPackages: Set<String> = setOf(
         "com.metro.launcher",
-        "com.metro.statusbar",
-        "com.metro.navbar",
-        "com.metro.notifications",
-        "com.metro.volume",
+        "com.metro.shell",
     )
 
     private val byPackage = ConcurrentHashMap<String, TileNotificationInfo>()

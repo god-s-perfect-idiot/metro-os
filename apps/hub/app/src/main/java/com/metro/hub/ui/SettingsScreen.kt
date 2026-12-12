@@ -97,7 +97,7 @@ fun SettingsScreen(
             )
             MetroText(
                 text = stringResource(R.string.settings_install_body),
-                style = MetroTextStyle.DialogBody,
+                style = MetroTextStyle.ListItemSubtitle,
                 modifier = Modifier
                     .padding(horizontal = 12.dp)
                     .padding(bottom = 16.dp),
@@ -129,7 +129,7 @@ fun SettingsScreen(
                 } else {
                     stringResource(R.string.settings_shizuku_install_off)
                 },
-                style = MetroTextStyle.DialogBody,
+                style = MetroTextStyle.ListItemSubtitle,
                 color = secondary,
                 modifier = Modifier
                     .padding(horizontal = 12.dp)
@@ -149,7 +149,7 @@ private fun ShizukuSetupBlock(
         ShizukuReadyState.NotInstalled -> {
             MetroText(
                 text = stringResource(R.string.settings_shizuku_nudge_not_installed),
-                style = MetroTextStyle.DialogBody,
+                style = MetroTextStyle.ListItemSubtitle,
                 color = MetroTheme.colors.secondaryText,
                 modifier = Modifier
                     .padding(horizontal = 12.dp)
@@ -165,7 +165,7 @@ private fun ShizukuSetupBlock(
         ShizukuReadyState.NotRunning -> {
             MetroText(
                 text = stringResource(R.string.settings_shizuku_nudge_not_running),
-                style = MetroTextStyle.DialogBody,
+                style = MetroTextStyle.ListItemSubtitle,
                 color = MetroTheme.colors.secondaryText,
                 modifier = Modifier
                     .padding(horizontal = 12.dp)
@@ -184,7 +184,7 @@ private fun ShizukuSetupBlock(
         ShizukuReadyState.NeedPermission -> {
             MetroText(
                 text = stringResource(R.string.settings_shizuku_nudge_need_permission),
-                style = MetroTextStyle.DialogBody,
+                style = MetroTextStyle.ListItemSubtitle,
                 color = MetroTheme.colors.secondaryText,
                 modifier = Modifier
                     .padding(horizontal = 12.dp)
@@ -203,7 +203,7 @@ private fun ShizukuSetupBlock(
         ShizukuReadyState.Ready -> {
             MetroText(
                 text = stringResource(R.string.settings_shizuku_ready_hint),
-                style = MetroTextStyle.DialogBody,
+                style = MetroTextStyle.ListItemSubtitle,
                 color = MetroTheme.colors.secondaryText,
                 modifier = Modifier
                     .padding(horizontal = 12.dp)

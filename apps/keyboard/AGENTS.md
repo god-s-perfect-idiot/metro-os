@@ -12,7 +12,7 @@ WP8.1 SIP / Word Flow–style touch keyboard and keyboard settings. Engine is Fl
 |--------------|----------|
 | `metro-ui-android` verified | Yes |
 | `metro-system-sdk` verified | Yes |
-| Tier 0 shell (launcher/statusbar/navbar) | Recommended before ship |
+| Tier 0 shell (launcher/shell) | Recommended before ship |
 | Tier 1 apps | No |
 
 ## Screens to implement

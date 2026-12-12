@@ -31,10 +31,10 @@ See [`references/guides/blueprint.md`](references/guides/blueprint.md).
 | ease of access (text size) | Done |
 | brightness | Done (`WRITE_SETTINGS` when granted) |
 | storage sense | Done — usage bar + open files → `com.metro.files` |
-| navigation bar | Done (launches `com.metro.navbar` setup) |
-| status bar | Done (launches `com.metro.statusbar` setup) |
-| notifications | Done (launches `com.metro.notifications` setup) |
-| volume | Done (launches `com.metro.volume` setup) |
+| navigation bar | Done (opens the `com.metro.shell` navigation bar page) |
+| status bar | Done (opens the `com.metro.shell` status bar page) |
+| notifications | Done (opens the `com.metro.shell` notifications page) |
+| volume | Done (opens the `com.metro.shell` volume page) |
 | lock screen | Done (launches `com.metro.lockscreen` setup) |
 | keyboard | Done (launches `com.metro.keyboard` settings) |
 | connected apps | Done (gallery / music live tiles + conversation apps) |
@@ -96,7 +96,7 @@ cd apps/settings
 | Never open Android Settings from Metro Settings | Permission grant UIs are system activities | No in-app “open settings” buttons; grant permissions out-of-band (adb / privileged install). Gallery albums use the runtime photos permission dialog only (not Android Settings). |
 | Gallery live tile showed all MediaStore photos | User wants album-scoped tiles | Settings → Gallery apps → Albums writes `connected_gallery_albums`; launcher filters to those buckets only |
 | Settings → keyboard inside system Settings hub | Keyboard is a separate suite APK | Root `keyboard` row launches `com.metro.keyboard` (not Android Settings) |
-| Settings → navigation bar / status bar / notifications / volume / lock screen | Overlay + accessibility grants are per shell package | Root rows launch `com.metro.navbar` / `com.metro.statusbar` / `com.metro.notifications` / `com.metro.volume` / `com.metro.lockscreen` setup (not Android Settings) |
+| Settings → navigation bar / status bar / notifications / volume / lock screen | Overlay + accessibility grants live in the shell app (permissions pivot) | Root rows deep-link into `com.metro.shell` pages (`navbar` / `statusbar` / `notifications` / `volume`); lock screen launches `com.metro.lockscreen` (not Android Settings) |
 | About IMEI / MAC / SIM ID | Need telephony / Wi-Fi MAC permissions | Omitted; more info shows Build.* and storage fields without privileged identifiers |
 | ease of access Text size has 7 steps (0.85–1.6) | Modern panels are far denser than a 4.5" WVGA Lumia, so 0.85 is still large | Slider keeps the 7 WP8.1 steps and prepends 0.625 / 0.7 / 0.775 at the same 0.075 spacing (10 total, default 1.0 unchanged) |
 

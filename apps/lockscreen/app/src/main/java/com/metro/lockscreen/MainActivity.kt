@@ -214,8 +214,6 @@ class MainActivity : ComponentActivity() {
                                     },
                                     enabled = canToggle || enabled,
                                     label = stringResource(R.string.show_lockscreen),
-                                    labelStyle = MetroTextStyle.Body,
-                                    statusStyle = MetroTextStyle.ListItemTitle,
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .padding(horizontal = 12.dp),
@@ -242,8 +240,6 @@ class MainActivity : ComponentActivity() {
                                             LockscreenHostService.requestRehost()
                                         },
                                         label = stringResource(R.string.glance_lockscreen),
-                                        labelStyle = MetroTextStyle.Body,
-                                        statusStyle = MetroTextStyle.ListItemTitle,
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .padding(horizontal = 12.dp),
@@ -267,8 +263,6 @@ class MainActivity : ComponentActivity() {
                                         LockscreenHostService.requestRehost()
                                     },
                                     label = stringResource(R.string.use_24_hour_clock),
-                                    labelStyle = MetroTextStyle.Body,
-                                    statusStyle = MetroTextStyle.ListItemTitle,
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .padding(horizontal = 12.dp),
@@ -304,8 +298,6 @@ class MainActivity : ComponentActivity() {
                                         }
                                     },
                                     label = stringResource(R.string.background_mode_label),
-                                    labelStyle = MetroTextStyle.Body,
-                                    optionStyle = MetroTextStyle.Body,
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .padding(horizontal = 12.dp),

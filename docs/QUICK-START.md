@@ -52,7 +52,7 @@ Read: `AGENTS.md` → `toolkits/metro-ui-android/METRO-UX-LANGUAGE.md` (UI work)
 ## Build order
 
 ```
-toolkits → launcher → statusbar → navbar → browser/notes/music → Tier 2
+toolkits → launcher → shell → music → Tier 2
 ```
 
 ## Scaffold

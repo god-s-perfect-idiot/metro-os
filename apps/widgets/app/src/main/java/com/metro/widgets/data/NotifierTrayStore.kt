@@ -16,10 +16,7 @@ object NotifierTrayStore {
     /** Shell / overlay packages whose FGS notifications must never drive the notifier. */
     val IgnoredPackages: Set<String> = setOf(
         "com.metro.launcher",
-        "com.metro.statusbar",
-        "com.metro.navbar",
-        "com.metro.notifications",
-        "com.metro.volume",
+        "com.metro.shell",
         "com.metro.lockscreen",
         "com.metro.widgets",
     )

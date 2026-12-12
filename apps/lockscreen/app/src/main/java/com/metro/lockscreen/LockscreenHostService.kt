@@ -1156,7 +1156,7 @@ class LockscreenHostService :
 
         /**
          * Forwards a [MetroLockscreen] contract request to the running host (or starts it).
-         * Mirrors [com.metro.statusbar.StatusBarOverlayService.deliver].
+         * Mirrors the shell's `StatusBarOverlayService.deliver`.
          */
         fun deliver(context: Context, action: String, source: Intent) {
             when (action) {

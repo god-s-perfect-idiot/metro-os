@@ -109,12 +109,13 @@ Rounded geometry is **reserved** for these controls — nowhere else.
 | Body | 18sp | Regular | Primary foreground |
 | Interactive minimum | 15sp | — | No interactive text below this |
 | Dialog title | 24sp | Regular | Primary foreground |
-| Dialog body | 16sp | Regular | Primary foreground |
+| Dialog body | 16sp | Regular | Primary foreground — **overlay chrome only** (toasts, HUD, tray, bubble timestamps); never page rows or body copy |
 | App bar menu item | 15sp | Regular | Primary foreground; **lowercase** |
 | App bar icon text hint | 15sp | Regular | Shown when menu expanded; **lowercase** |
 
 **Rules:**
 
+- **One size for page text.** Settings, list and form pages use a single text scale: row title / toggle status 24sp (`ListItemTitle`), labels + explanatory copy 18sp (`ListItemSubtitle`), picker options 18sp (`Body`). Do not pass `labelStyle` / `statusStyle` / `optionStyle` overrides to `MetroToggleSwitch` / `MetroListPicker`, and do not use `DialogBody` (16sp) for page text — there is no "smaller permission-row size".
 - Max **2 font weights** on one screen.
 - No text shadows, outlines, or gradients — **exception:** panoramic hub brand titles
   (`MetroPanoramaBrandTitle`) may use an optional horizontal [brush] gradient; solid ink

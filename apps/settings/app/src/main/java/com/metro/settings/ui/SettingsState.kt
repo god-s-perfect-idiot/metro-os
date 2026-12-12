@@ -59,17 +59,16 @@ class SettingsState(
         /** Suite Files app (`com.metro.files`), not Android DocumentsUI / Settings. */
         const val FILES_PACKAGE = "com.metro.files"
 
-        /** Suite navigation bar setup (`com.metro.navbar`), not Android Settings. */
-        const val NAVBAR_PACKAGE = "com.metro.navbar"
-
-        /** Suite status bar / system tray setup (`com.metro.statusbar`), not Android Settings. */
-        const val STATUSBAR_PACKAGE = "com.metro.statusbar"
-
-        /** Suite volume HUD setup (`com.metro.volume`), not Android Settings. */
-        const val VOLUME_PACKAGE = "com.metro.volume"
-
-        /** Suite toast-banner setup (`com.metro.notifications`), not Android Settings. */
-        const val NOTIFICATIONS_PACKAGE = "com.metro.notifications"
+        /**
+         * Suite shell (`com.metro.shell`): status bar, navigation bar, notifications and volume
+         * setup live there. Pass one of the `SHELL_PAGE_*` values as the launch extra.
+         */
+        const val SHELL_PACKAGE = "com.metro.shell"
+        const val SHELL_EXTRA_PAGE = "com.metro.shell.extra.PAGE"
+        const val SHELL_PAGE_NAVBAR = "navbar"
+        const val SHELL_PAGE_STATUSBAR = "statusbar"
+        const val SHELL_PAGE_VOLUME = "volume"
+        const val SHELL_PAGE_NOTIFICATIONS = "notifications"
 
         /** Suite lock screen setup (`com.metro.lockscreen`), not Android Settings. */
         const val LOCKSCREEN_PACKAGE = "com.metro.lockscreen"
@@ -285,24 +284,24 @@ class SettingsState(
         launchPackage(KEYBOARD_PACKAGE)
     }
 
-    /** Opens the metro-os navigation bar setup app (soft keys / overlay grants). */
+    /** Opens the shell's navigation bar page (soft keys / overlay grants). */
     fun openNavbarSettings() {
-        launchPackage(NAVBAR_PACKAGE)
+        launchShell(SHELL_PAGE_NAVBAR)
     }
 
-    /** Opens the metro-os status bar setup app (system tray / overlay grants). */
+    /** Opens the shell's status bar page (system tray / overlay grants). */
     fun openStatusbarSettings() {
-        launchPackage(STATUSBAR_PACKAGE)
+        launchShell(SHELL_PAGE_STATUSBAR)
     }
 
-    /** Opens the metro-os volume HUD setup app (rocker HUD / overlay grants). */
+    /** Opens the shell's volume page (rocker HUD). */
     fun openVolumeSettings() {
-        launchPackage(VOLUME_PACKAGE)
+        launchShell(SHELL_PAGE_VOLUME)
     }
 
-    /** Opens the metro-os notifications setup app (toast banners). */
+    /** Opens the shell's notifications page (toast banners). */
     fun openNotificationsSettings() {
-        launchPackage(NOTIFICATIONS_PACKAGE)
+        launchShell(SHELL_PAGE_NOTIFICATIONS)
     }
 
     /** Opens the metro-os lock screen setup app (overlay + background). */
@@ -439,6 +438,13 @@ class SettingsState(
                 }
             }
         }
+    }
+
+    private fun launchShell(page: String) {
+        val launch = appContext.packageManager.getLaunchIntentForPackage(SHELL_PACKAGE) ?: return
+        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        launch.putExtra(SHELL_EXTRA_PAGE, page)
+        appContext.startActivity(launch)
     }
 
     private fun launchPackage(packageName: String) {

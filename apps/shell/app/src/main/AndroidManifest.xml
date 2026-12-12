@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Overlay surfaces: tray, navigation bar, toasts, volume HUD. -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Status tray indicators. -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <!-- Volume HUD. -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+
+    <!-- Toast banners: silence stock heads-up (granted over adb, optional). -->
+    <uses-permission
+        android:name="android.permission.WRITE_SECURE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+
+    <queries>
+        <!-- API 30+: see launcher apps so match-app fills can read icon brand colors. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- Shizuku host for optional SystemUI status-bar icon hide. -->
+        <package android:name="moe.shizuku.privileged.api" />
+        <!-- Navigation bar targets. -->
+        <package android:name="com.metro.launcher" />
+        <package android:name="com.google.android.googlequicksearchbox" />
+        <package android:name="com.google.android.apps.bard" />
+        <intent>
+            <action android:name="android.search.action.GLOBAL_SEARCH" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.WEB_SEARCH" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.ASSIST" />
+        </intent>
+        <!-- Volume HUD music transport. -->
+        <package android:name="com.metro.music" />
+        <intent>
+            <action android:name="androidx.media3.session.MediaSessionService" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MetroShell">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Metro.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Overlay foreground services (one per surface, one shared accessibility host). -->
+        <service
+            android:name=".statusbar.StatusBarOverlayService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="metro_shell_status_tray" />
+        </service>
+
+        <service
+            android:name=".navbar.NavbarOverlayService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="metro_shell_navigation_bar" />
+        </service>
+
+        <service
+            android:name=".notifications.NotificationsOverlayService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="metro_shell_notifications" />
+        </service>
+
+        <service
+            android:name=".volume.VolumeOverlayService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="metro_shell_volume_hud" />
+        </service>
+
+        <!-- One accessibility toggle powers tray, navbar, toasts and volume keys. -->
+        <service
+            android:name=".ShellAccessibilityService"
+            android:exported="false"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/shell_accessibility_service" />
+        </service>
+
+        <!-- One notification-access grant: toasts, tray notification glyph, media sessions. -->
+        <service
+            android:name=".ShellNotificationListenerService"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".ShellThemeChangeReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.metro.system.THEME_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".statusbar.StatusBarRequestReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.metro.statusbar.action.REFRESH" />
+                <action android:name="com.metro.statusbar.action.EXPAND" />
+                <action android:name="com.metro.statusbar.action.SET_PROGRESS" />
+                <action android:name="com.metro.statusbar.action.SET_VISIBILITY" />
+                <action android:name="com.metro.statusbar.action.SET_SHELL_FILL" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".navbar.NavbarStateRequestReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.metro.system.NAVBAR_QUERY" />
+                <action android:name="com.metro.navbar.action.REFRESH" />
+                <action android:name="com.metro.navbar.action.SET_VISIBILITY" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".ShellBootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Shizuku binder provider (optional SystemUI status-bar hide). -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+    </application>
+</manifest>

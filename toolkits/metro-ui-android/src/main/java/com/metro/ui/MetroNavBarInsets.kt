@@ -20,7 +20,7 @@ import com.metro.system.MetroNavBar
 import com.metro.system.MetroPreferences
 
 /**
- * Observes whether the Metro navigation bar overlay (`com.metro.navbar`) is currently enabled.
+ * Observes whether the Metro navigation bar overlay (`com.metro.shell`) is currently enabled.
  *
  * The navbar is a separate overlay window, so apps never receive it as a window inset. This helper
  * keeps a reactive flag in sync by:

@@ -57,6 +57,12 @@ if [[ ! -f "$SA" ]]; then
   exit 1
 fi
 
+# Dev-only apps (scripts/dev-only-apps.txt) must never reach the Hub catalog.
+# shellcheck source=lib/metro-common.sh
+source "$ROOT/scripts/lib/metro-common.sh"
+DEV_ONLY_APPS="$(metro_dev_only_apps | tr '\n' ' ')"
+export DEV_ONLY_APPS
+
 export ROOT SA TAG RELEASE_REPO PARTY
 export APK_DIR="$ROOT/deploy/apks"
 export AAPT="$(ls "${ANDROID_HOME:-$HOME/Library/Android/sdk}"/build-tools/*/aapt 2>/dev/null | tail -1 || true)"
@@ -106,10 +112,15 @@ const tag = process.env.TAG || "";
 const apkDir = process.env.APK_DIR;
 const aapt = process.env.AAPT || "";
 const releaseRepo = process.env.RELEASE_REPO;
+const devOnlyApps = new Set(
+  (process.env.DEV_ONLY_APPS || "").split(/\s+/).map((s) => s.trim()).filter(Boolean),
+);
 const releaseApks = (process.env.RELEASE_APKS || "")
   .split(/\s+/)
   .map((s) => s.trim())
-  .filter((s) => s.endsWith(".apk"));
+  .filter((s) => s.endsWith(".apk"))
+  // Defence in depth: a dev-only APK on a release must never become a first-party doc.
+  .filter((s) => !devOnlyApps.has(s.replace(/\.apk$/i, "").replace(/-(debug|release)$/i, "").toLowerCase()));
 const releaseUrl = tag
   ? `https://github.com/${releaseRepo}/releases/tag/${tag}`
   : `https://github.com/${releaseRepo}/releases/latest`;
@@ -121,33 +132,26 @@ if (releaseApks.length === 0) {
 }
 
 const shell = new Set([
-  "launcher", "statusbar", "notifications", "navbar", "volume", "lockscreen", "keyboard",
+  "launcher", "shell", "lockscreen", "keyboard",
 ]);
 const core = new Set([
-  "browser", "notes", "music", "calculator", "clock", "files", "settings", "store", "hub",
-  "photos", "camera", "calendar", "mail", "messaging", "people", "dialer", "widgets", "conversations",
+  "music", "calculator", "clock", "files", "settings", "hub",
+  "photos", "camera", "calendar", "messaging", "people", "dialer", "widgets", "conversations",
   "news", "metron", "feedback",
 ]);
 
 const descriptions = {
   launcher: "Start screen, live tiles, and app list for metro-os.",
-  statusbar: "System tray overlay with clock, signal, and battery.",
-  notifications: "WP8.1-style toast banners and notification surface.",
-  navbar: "Soft keys: Back, Start, and Search.",
-  volume: "Hardware rocker volume HUD for ringer and media.",
+  shell: "Status bar, navigation bar, toast notifications, and volume HUD overlays in one app.",
   lockscreen: "WP8.1 lock screen overlay above the system keyguard.",
   keyboard: "Metro SIP / Word Flow–style touch keyboard.",
-  browser: "IE Mobile–style browser with tabs and favorites.",
-  notes: "OneNote-style notebooks, sections, and pages.",
   music: "Xbox Music–style player with local and streaming library.",
   photos: "Photo hub with date and album pivots.",
   camera: "WP8.1 Microsoft Camera viewfinder (Open Camera engine fork).",
   calendar: "Agenda, day, and month calendar views.",
-  mail: "Linked inboxes and conversation mail.",
   messaging: "SMS and MMS message threads.",
   people: "Contacts hub and people directory.",
   dialer: "Phone dialer, call history, and in-call UI.",
-  store: "App discovery shell for the metro-os suite.",
   settings: "System settings in WP8.1 hierarchy.",
   calculator: "Portrait calculator with scientific landscape mode.",
   clock: "Alarms, world clock, timer, and stopwatch.",
@@ -161,15 +165,11 @@ const descriptions = {
 };
 
 const glyphFiles = {
-  browser: "metro_app_browser.xml",
-  notes: "metro_app_notes.xml",
   music: "metro_app_music.xml",
   settings: "metro_app_settings.xml",
-  store: "metro_app_store.xml",
   photos: "metro_app_photos.xml",
   camera: "metro_app_camera.xml",
   calendar: "metro_app_calendar.xml",
-  mail: "metro_app_mail.xml",
   messaging: "metro_app_messaging.xml",
   people: null,
   dialer: "metro_app_phone.xml",
@@ -177,10 +177,7 @@ const glyphFiles = {
   clock: "metro_app_clock.xml",
   files: "metro_app_files.xml",
   lockscreen: "metro_app_lockscreen.xml",
-  volume: "metro_app_volume.xml",
-  statusbar: "metro_app_statusbar.xml",
-  navbar: "metro_app_navbar.xml",
-  notifications: "metro_app_notifications.xml",
+  shell: "metro_app_shell.xml",
   launcher: "metro_app_launcher.xml",
   keyboard: "metro_app_keyboard.xml",
   hub: "metro_app_hub.xml",
@@ -193,15 +190,11 @@ const glyphFiles = {
 
 /** Catalog brand fills (MetroAppRegistry.brandHex) when launcher bg is missing. */
 const brandHexFallback = {
-  browser: "#1BA1E2",
-  notes: "#A200FF",
   music: "#E3008C",
   settings: "#F09609",
-  store: "#7CB342",
   photos: "#EB3C00",
   camera: "#1BA1E2",
   calendar: "#0078D7",
-  mail: "#0078D7",
   messaging: "#0078D7",
   people: "#D34829",
   dialer: "#0078D7",

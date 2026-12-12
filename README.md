@@ -53,9 +53,9 @@ metro-os/
 
 | Tier | Apps |
 |------|------|
-| 0 — Shell | launcher, statusbar, navbar |
-| 1 — Core | browser, notes, music |
-| 2 — Extended | photos, calendar, mail, messaging, people, store, settings, calculator, clock, files |
+| 0 — Shell | launcher, shell (status bar, navigation bar, notifications, volume), lockscreen |
+| 1 — Core | music |
+| 2 — Extended | photos, calendar, messaging, people, settings, calculator, clock, files |
 
 Package naming: `com.metro.<app>`
 

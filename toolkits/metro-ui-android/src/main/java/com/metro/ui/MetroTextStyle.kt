@@ -25,7 +25,16 @@ enum class MetroTextStyle {
     ListItemSubtitle,
     Body,
     DialogTitle,
+    /**
+     * 16sp — **overlay chrome only** (toasts, volume HUD, status tray, bubble timestamps) where
+     * geometry is fixed. Never use for page rows, toggles, pickers or body copy: those use
+     * [ListItemSubtitle] (18sp) so every page shares one text scale.
+     */
     DialogBody,
+    /** [MetroMessageDialog] title — a touch smaller than [DialogTitle] so popups read cleaner. */
+    MessageDialogTitle,
+    /** [MetroMessageDialog] body copy — a touch smaller than [DialogBody]. */
+    MessageDialogBody,
     /** App-bar / expanded action icon caption (WP8.1: 15sp Regular, lowercase). */
     AppBarIconHint,
     ;
@@ -111,6 +120,18 @@ enum class MetroTextStyle {
             fontWeight = FontWeight.Normal,
             fontSize = 16.sp,
             lineHeight = 22.sp,
+        )
+        MessageDialogTitle -> TextStyle(
+            fontFamily = fontFamily,
+            fontWeight = FontWeight.Normal,
+            fontSize = 20.sp,
+            lineHeight = 24.sp,
+        )
+        MessageDialogBody -> TextStyle(
+            fontFamily = fontFamily,
+            fontWeight = FontWeight.Normal,
+            fontSize = 14.sp,
+            lineHeight = 20.sp,
         )
         AppBarIconHint -> TextStyle(
             fontFamily = fontFamily,

@@ -30,6 +30,18 @@ usage() {
   exit 2
 }
 
+# Dev-only apps (scripts/dev-only-apps.txt) are never released or bumped.
+is_dev_only_app() {
+  local name="$1" line
+  [[ -f "$ROOT/scripts/dev-only-apps.txt" ]] || return 1
+  while IFS= read -r line; do
+    line="${line%%#*}"
+    line="${line//[[:space:]]/}"
+    [[ -n "$line" && "$line" == "$name" ]] && return 0
+  done < "$ROOT/scripts/dev-only-apps.txt"
+  return 1
+}
+
 is_complete_app() {
   local name="$1"
   [[ -d "$ROOT/apps/$name/app" && -x "$ROOT/apps/$name/gradlew" ]]
@@ -93,6 +105,7 @@ list_suite() {
     name="$(basename "$dir")"
     [[ "$name" == "_template" ]] && continue
     is_complete_app "$name" || continue
+    is_dev_only_app "$name" && continue
     if [[ "$name" == "keyboard" ]]; then
       printf '%-14s  (skipped — keyboard gradle.properties)\n' "$name"
       continue
@@ -119,6 +132,10 @@ apply_bump() {
 
   if [[ "$app" == "keyboard" ]]; then
     echo "ERROR: keyboard is not suite-bumped; edit apps/keyboard/gradle.properties manually if needed" >&2
+    return 1
+  fi
+  if is_dev_only_app "$app"; then
+    echo "ERROR: apps/$app is dev-only (scripts/dev-only-apps.txt) — it is never released or bumped" >&2
     return 1
   fi
   if ! is_complete_app "$app"; then

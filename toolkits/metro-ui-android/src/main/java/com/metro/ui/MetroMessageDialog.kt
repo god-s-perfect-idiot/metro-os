@@ -55,9 +55,8 @@ import com.metro.system.MetroPreferences.Companion.toHexString
 import com.metro.system.MetroStatusBar
 import kotlin.math.roundToInt
 
-/** Match app-bar text-button outline height: bar row minus vertical insets. */
-private val MessageDialogButtonHeight =
-    MetroAppBarDefaults.BarHeight - MetroAppBarDefaults.TextButtonVerticalInset * 2
+/** Compact outlined dialog action: 14sp label + 2dp border with tight vertical padding. */
+private val MessageDialogButtonHeight = 34.dp
 
 /** Start edge-on (WP PlaneProjection RotationX = 90) before flipping flat. */
 private const val MessageDialogFlipStartDegrees = 90f
@@ -92,8 +91,8 @@ fun MetroMessageDialog(
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
     body: String? = null,
-    titleStyle: MetroTextStyle = MetroTextStyle.DialogTitle,
-    bodyStyle: MetroTextStyle = MetroTextStyle.DialogBody,
+    titleStyle: MetroTextStyle = MetroTextStyle.MessageDialogTitle,
+    bodyStyle: MetroTextStyle = MetroTextStyle.MessageDialogBody,
     confirmLabel: String? = null,
     onConfirm: (() -> Unit)? = null,
     confirmEnabled: Boolean = true,
@@ -409,8 +408,8 @@ private fun MessageDialogBorderButton(
             style = TextStyle(
                 fontFamily = MetroTheme.fontFamily,
                 fontWeight = FontWeight.SemiBold,
-                fontSize = 16.sp,
-                lineHeight = 22.sp,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
                 color = textColor,
                 textAlign = TextAlign.Center,
             ),

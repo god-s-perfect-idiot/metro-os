@@ -25,8 +25,9 @@ for tk in metro-ui-android metro-system-sdk metro-test-harness; do
 done
 
 # Apps in tier order
-for app in launcher statusbar notifications navbar volume lockscreen browser notes music \
-           photos calendar mail messaging people dialer store settings calculator clock files hub widgets conversations feedback; do
+for app in launcher shell lockscreen music \
+           photos calendar messaging people dialer settings calculator clock files hub widgets conversations feedback \
+           testlab; do  # testlab is dev-only (scripts/dev-only-apps.txt): verified so toolkit changes can't break it, never released
   if [[ -d "$ROOT/apps/$app/app" ]]; then
     echo "--- app: $app"
     if "$ROOT/scripts/verify-app.sh" "$app"; then

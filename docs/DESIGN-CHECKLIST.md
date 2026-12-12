@@ -17,7 +17,8 @@ Use before marking any UI task complete. Every item must pass or be documented a
 - [ ] No text below 15sp in interactive UI
 - [ ] Max 2 font weights per screen
 - [ ] Page title 64sp, flush left, single line (overflows screen edge — never wraps, no ellipsis)
-- [ ] List titles 24sp, subtitles 16sp at 60% opacity
+- [ ] List titles 24sp, subtitles 18sp at 60% opacity
+- [ ] Page text uses the one shared scale (24sp titles / 18sp labels + body copy) — no `labelStyle` / `statusStyle` / `optionStyle` overrides on toggles or pickers, no `DialogBody` on pages
 
 ## Color and theme
 

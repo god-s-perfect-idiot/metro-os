@@ -70,33 +70,26 @@ object HubAppCatalog {
     const val CatalogAssetName = "hub-catalog.json"
 
     private val shell = setOf(
-        "launcher", "statusbar", "notifications", "navbar", "volume", "lockscreen", "keyboard",
+        "launcher", "shell", "lockscreen", "keyboard",
     )
     private val core = setOf(
-        "browser", "notes", "music",
-        "calculator", "clock", "files", "settings", "store", "hub",
-        "photos", "calendar", "mail", "messaging", "people", "dialer",
+        "music",
+        "calculator", "clock", "files", "settings", "hub",
+        "photos", "calendar", "messaging", "people", "dialer",
         "widgets", "conversations",
     )
 
     private val descriptions = mapOf(
         "launcher" to "Start screen, live tiles, and app list for metro-os.",
-        "statusbar" to "System tray overlay with clock, signal, and battery.",
-        "notifications" to "WP8.1-style toast banners and notification surface.",
-        "navbar" to "Soft keys: Back, Start, and Search.",
-        "volume" to "Hardware rocker volume HUD for ringer and media.",
+        "shell" to "Status bar, navigation bar, toast notifications, and volume HUD overlays in one app.",
         "lockscreen" to "WP8.1 lock screen overlay above the system keyguard.",
         "keyboard" to "Metro SIP / Word Flow–style touch keyboard.",
-        "browser" to "IE Mobile–style browser with tabs and favorites.",
-        "notes" to "OneNote-style notebooks, sections, and pages.",
         "music" to "Xbox Music–style player with local and streaming library.",
         "photos" to "Photo hub with date and album pivots.",
         "calendar" to "Agenda, day, and month calendar views.",
-        "mail" to "Linked inboxes and conversation mail.",
         "messaging" to "SMS and MMS message threads.",
         "people" to "Contacts hub and people directory.",
         "dialer" to "Phone dialer, call history, and in-call UI.",
-        "store" to "App discovery shell for the metro-os suite.",
         "settings" to "System settings in WP8.1 hierarchy.",
         "calculator" to "Portrait calculator with scientific landscape mode.",
         "clock" to "Alarms, world clock, timer, and stopwatch.",
@@ -277,14 +270,10 @@ object HubAppCatalog {
     }
 
     private val brandHexFallback = mapOf(
-        "browser" to "#1BA1E2",
-        "notes" to "#A200FF",
         "music" to "#E3008C",
         "settings" to "#F09609",
-        "store" to "#7CB342",
         "photos" to "#EB3C00",
         "calendar" to "#0078D7",
-        "mail" to "#0078D7",
         "messaging" to "#0078D7",
         "people" to "#D34829",
         "dialer" to "#0078D7",
@@ -295,10 +284,7 @@ object HubAppCatalog {
         "widgets" to "#1BA1E2",
         "conversations" to "#00ABA9",
         "launcher" to "#1BA1E2",
-        "statusbar" to "#1BA1E2",
-        "notifications" to "#1BA1E2",
-        "navbar" to "#1BA1E2",
-        "volume" to "#1BA1E2",
+        "shell" to "#1BA1E2",
         "lockscreen" to "#1BA1E2",
         "keyboard" to "#1BA1E2",
     )

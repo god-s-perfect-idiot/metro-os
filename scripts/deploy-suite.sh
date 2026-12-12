@@ -8,6 +8,7 @@
 # Usage:
 #   ./scripts/deploy-suite.sh                    # build + install all complete apps
 #   ./scripts/deploy-suite.sh launcher photos    # named apps only
+#   ./scripts/deploy-suite.sh testlab            # dev-only app (never in the default set)
 #   ./scripts/deploy-suite.sh --list             # print complete apps, no build/install
 #   ./scripts/deploy-suite.sh --no-build         # install existing APKs only
 #   ./scripts/deploy-suite.sh --release          # assembleRelease + install release APKs
@@ -27,12 +28,12 @@ source "$ROOT/scripts/lib/metro-common.sh"
 
 # Same tier order as build-apks.sh / verify-all.sh
 APP_ORDER=(
-  launcher statusbar notifications navbar volume lockscreen
-  browser notes music
-  photos calendar mail messaging people dialer store settings calculator clock files hub discord widgets conversations feedback
+  launcher shell lockscreen
+  music
+  photos calendar messaging people dialer settings calculator clock files hub discord widgets conversations feedback
 )
 
-SHELL_APPS=(launcher statusbar notifications navbar volume lockscreen)
+SHELL_APPS=(launcher shell lockscreen)
 
 DO_BUILD=1
 BUILD_VARIANT="debug"
@@ -68,7 +69,7 @@ while [[ $# -gt 0 ]]; do
       SERIAL="$1"
       ;;
     -h|--help)
-      sed -n '2,21p' "$0"
+      sed -n '2,22p' "$0"
       exit 0
       ;;
     -*)
@@ -113,6 +114,8 @@ list_complete_apps() {
   for dir in "$ROOT"/apps/*/; do
     name="$(basename "$dir")"
     [[ "$name" == "_template" ]] && continue
+    # Dev-only apps (scripts/dev-only-apps.txt) are never part of the default set.
+    metro_is_dev_only_app "$name" && continue
     local known=0
     local ordered
     for ordered in "${APP_ORDER[@]}"; do
@@ -169,20 +172,12 @@ configure_shell() {
     && echo "OK  default launcher → com.metro.launcher" \
     || echo "WARN  could not set default launcher (may need manual picker)"
 
-  adb_cmd shell appops set com.metro.statusbar SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1 \
-    && echo "OK  overlay: statusbar" \
-    || echo "WARN  overlay grant failed: statusbar"
+  adb_cmd shell appops set com.metro.shell SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1 \
+    && echo "OK  overlay: shell" \
+    || echo "WARN  overlay grant failed: shell"
 
-  adb_cmd shell appops set com.metro.volume SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1 \
-    && echo "OK  overlay: volume" \
-    || echo "WARN  overlay grant failed: volume"
-
-  adb_cmd shell appops set com.metro.notifications SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1 \
-    && echo "OK  overlay: notifications" \
-    || echo "WARN  overlay grant failed: notifications"
-
-  adb_cmd shell pm grant com.metro.notifications android.permission.WRITE_SECURE_SETTINGS >/dev/null 2>&1 \
-    && echo "OK  WRITE_SECURE_SETTINGS: notifications" \
+  adb_cmd shell pm grant com.metro.shell android.permission.WRITE_SECURE_SETTINGS >/dev/null 2>&1 \
+    && echo "OK  WRITE_SECURE_SETTINGS: shell (heads-up suppress)" \
     || echo "WARN  WRITE_SECURE_SETTINGS grant failed (device may require adb root / manual grant)"
 
   adb_cmd shell pm grant com.metro.widgets android.permission.WRITE_SECURE_SETTINGS >/dev/null 2>&1 \
@@ -327,10 +322,8 @@ elif [[ "$deployed_shell" -eq 1 ]]; then
   echo ""
   echo "Shell tips (or re-run with --configure-shell):"
   echo "  adb -s $SERIAL shell cmd package set-home-activity com.metro.launcher/.MainActivity"
-  echo "  adb -s $SERIAL shell appops set com.metro.statusbar SYSTEM_ALERT_WINDOW allow"
-  echo "  adb -s $SERIAL shell appops set com.metro.volume SYSTEM_ALERT_WINDOW allow"
-  echo "  adb -s $SERIAL shell appops set com.metro.notifications SYSTEM_ALERT_WINDOW allow"
-  echo "  adb -s $SERIAL shell pm grant com.metro.notifications android.permission.WRITE_SECURE_SETTINGS"
+  echo "  adb -s $SERIAL shell appops set com.metro.shell SYSTEM_ALERT_WINDOW allow"
+  echo "  adb -s $SERIAL shell pm grant com.metro.shell android.permission.WRITE_SECURE_SETTINGS"
 fi
 
 REPORT="$ROOT/deploy/deploy-suite-report.json"

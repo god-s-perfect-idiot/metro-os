@@ -23,6 +23,7 @@ You are building a **1:1 Windows Phone 8.1 experience on Android**. Read this fi
 | `toolkits/` | Shared UI, system SDK, test harness — **use before duplicating code** |
 | `apps/<name>/` | One independent Android app per folder |
 | `apps/<name>/references/` | Per-app WP8.1 screenshots (`images/`) and web guides (`web-resources.md`) |
+| `apps/testlab/` | **Dev-only** Test Lab — toolkit component gallery; never released |
 | `references/` | Global shared assets (design PDFs, device profiles, fonts) |
 | `scripts/` | Build, verify, install automation |
 
@@ -37,6 +38,8 @@ You are building a **1:1 Windows Phone 8.1 experience on Android**. Read this fi
 7. **No scope drift**. Do not add features, dependencies, or patterns absent from `scope.md` without human approval.
 8. **Portrait phone only** (v1). No tablet-first or landscape-primary layouts.
 9. **Commit format**: `<app-or-toolkit>: <imperative summary>` (e.g. `launcher: add tile flip animation`).
+10. **Dev-only apps never ship.** Apps listed in [`scripts/dev-only-apps.txt`](scripts/dev-only-apps.txt) (currently `testlab` — the Test Lab component gallery) are built on demand for the maintainer and are **excluded** from releases, `deploy/apks/`, `bump-app-version.sh`, `hub-catalog.json`, and the Hub Firestore sync. Do not add them to `APP_ORDER` lists, release notes, or Hub `glyphFiles`/`descriptions` maps. Release scripts enforce this via `scripts/lib/metro-common.sh` (`metro_is_dev_only_app`).
+11. **Keep Test Lab in step with the toolkit.** When you add, rename, or change a public control, overlay, or animation in `toolkits/metro-ui-android`, add or update its section in `apps/testlab` (see `apps/testlab/AGENTS.md` § Adding a section) in the same change.
 
 ## Standard workflow
 
@@ -99,8 +102,8 @@ See [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) for common failures.
 
 ```
 Phase 1: toolkits (metro-ui-android → metro-system-sdk → metro-test-harness)
-Phase 2: launcher → statusbar → notifications → navbar → volume → lockscreen
-Phase 3: browser, notes, music (parallel OK)
+Phase 2: launcher → shell → lockscreen
+Phase 3: music (parallel OK)
 Phase 4: Tier 2 apps (parallel OK)
 ```
 
@@ -110,7 +113,7 @@ Only when `scope.md` already lists the app:
 
 ```bash
 ./scripts/scaffold-app.sh <name> <tier> <package-suffix>
-# Example: ./scripts/scaffold-app.sh browser 1 browser
+# Example: ./scripts/scaffold-app.sh clock 2 clock
 ```
 
 Then run **Reference research (Phase 0)**: customize `apps/<name>/references/guides/blueprint.md`, populate `references/web-resources.md`, **prefill `references/images/` with a capture per page** (or document gaps in `references/known-gaps.md`), and add golden screenshots. Scaffolding leaves `images/` empty on purpose — filling it is the first build step, not an afterthought.

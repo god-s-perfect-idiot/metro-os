@@ -61,7 +61,7 @@ import kotlinx.coroutines.delay
 
 /**
  * In-app WP8.1 toast banner (accent bar + square app logo + one line), matching
- * `com.metro.notifications` toast chrome. Installed from [Application.onCreate].
+ * the shell's notification toast chrome. Installed from [Application.onCreate].
  *
  * Shows are posted to the main looper so [Activity.finish] + toast settles on the next
  * resumed activity (e.g. reader "Source not found").

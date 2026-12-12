@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Shell</string>
+    <string name="accessibility_service_description">Powers the Metro shell: draws the status tray, navigation bar, toast banners and volume controls above other apps, and handles Back, Recent apps and the volume keys.</string>
+
+    <!-- root pivots -->
+    <string name="shell_app_title">shell</string>
+    <string name="shell_pivot_settings">settings</string>
+    <string name="shell_pivot_permissions">permissions</string>
+
+    <!-- root settings list -->
+    <string name="shell_row_statusbar">status bar</string>
+    <string name="shell_row_navbar">navigation bar</string>
+    <string name="shell_row_notifications">notifications</string>
+    <string name="shell_row_volume">volume</string>
+    <string name="shell_row_on">on</string>
+    <string name="shell_row_off">off</string>
+    <string name="shell_row_navbar_needs_three_button">needs 3-button navigation</string>
+
+    <!-- sub page titles -->
+    <string name="shell_page_statusbar">status bar</string>
+    <string name="shell_page_navbar">navigation bar</string>
+    <string name="shell_page_notifications">notifications</string>
+    <string name="shell_page_volume">volume</string>
+
+    <!-- permission toast -->
+    <string name="shell_permissions_toast">Permissions missing. Settings may not work.</string>
+
+    <!-- permissions pivot -->
+    <string name="shell_permissions_intro">The shell draws over other apps and listens for system events, so Android asks for each of these. Allow all of them for every setting to work as intended.</string>
+    <string name="shell_permissions_summary_all">All permissions granted.</string>
+    <string name="shell_permissions_summary_missing">%1$d of %2$d permissions granted.</string>
+    <string name="shell_permissions_required">required</string>
+    <string name="shell_permissions_optional">optional</string>
+    <string name="shell_permission_overlay_title">Display over other apps</string>
+    <string name="shell_permission_overlay_body">Draws the tray, navigation bar, toasts and volume controls above other apps.</string>
+    <string name="shell_permission_accessibility_title">Accessibility service</string>
+    <string name="shell_permission_accessibility_body">Draws over the system bars, powers Back and Recent apps, and catches the volume keys. One switch covers the whole shell.</string>
+    <string name="shell_permission_notification_title">Notification access</string>
+    <string name="shell_permission_notification_body">Raises toast banners, cycles notification icons in the tray and reads music playback for volume controls.</string>
+    <string name="shell_permission_phone_title">Phone state</string>
+    <string name="shell_permission_phone_body">Shows the mobile network label and signal in the tray.</string>
+    <string name="shell_permission_bluetooth_title">Bluetooth</string>
+    <string name="shell_permission_bluetooth_body">Shows headset and speaker glyphs in the tray.</string>
+    <string name="shell_permission_secure_title">Write secure settings</string>
+    <string name="shell_permission_secure_body">Silences Android\'s own heads-up banners so only Metro toasts appear. Granted through Shizuku — no computer needed.</string>
+    <string name="shell_permission_secure_dialog_title">shizuku needed</string>
+    <string name="shell_permission_secure_dialog_body">Start Shizuku and allow Metro Shell in it (see the Shizuku row below), then switch this again.</string>
+    <string name="shell_permission_secure_dialog_failed">Shizuku could not change the permission. Make sure Shizuku is running, then try again.</string>
+    <string name="shell_permission_secure_dialog_ok">ok</string>
+    <string name="shell_permission_shizuku_title">Shizuku</string>
+    <string name="shell_permission_shizuku_not_installed">Lets the shell hide Android\'s own status icons under the tray. Tap to get Shizuku.</string>
+    <string name="shell_permission_shizuku_not_running">Shizuku is installed but not running. Tap to open it and start it.</string>
+    <string name="shell_permission_shizuku_need_permission">Tap to allow the shell to use Shizuku.</string>
+    <string name="shell_permission_shizuku_ready">Ready. Hide Android\'s status icons from the status bar page.</string>
+</resources>

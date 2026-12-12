@@ -24,18 +24,13 @@ apps/<name>/references/
 | App | Package | AGENTS |
 |-----|---------|--------|
 | [launcher](launcher/) | `com.metro.launcher` | [AGENTS.md](launcher/AGENTS.md) |
-| [statusbar](statusbar/) | `com.metro.statusbar` | [AGENTS.md](statusbar/AGENTS.md) |
-| [notifications](notifications/) | `com.metro.notifications` | [AGENTS.md](notifications/AGENTS.md) |
-| [navbar](navbar/) | `com.metro.navbar` | [AGENTS.md](navbar/AGENTS.md) |
-| [volume](volume/) | `com.metro.volume` | [AGENTS.md](volume/AGENTS.md) |
+| [shell](shell/) | `com.metro.shell` | [AGENTS.md](shell/AGENTS.md) |
 | [keyboard](keyboard/) | `com.metro.keyboard` | [AGENTS.md](keyboard/AGENTS.md) |
 
 ## Tier 1 — Core
 
 | App | Package | AGENTS |
 |-----|---------|--------|
-| [browser](browser/) | `com.metro.browser` | [AGENTS.md](browser/AGENTS.md) |
-| [notes](notes/) | `com.metro.notes` | [AGENTS.md](notes/AGENTS.md) |
 | [music](music/) | `com.metro.music` | [AGENTS.md](music/AGENTS.md) |
 
 ## Tier 2 — Extended
@@ -45,17 +40,23 @@ apps/<name>/references/
 | [photos](photos/) | `com.metro.photos` | [AGENTS.md](photos/AGENTS.md) |
 | [camera](camera/) | `com.metro.camera` | [AGENTS.md](camera/AGENTS.md) |
 | [calendar](calendar/) | `com.metro.calendar` | [AGENTS.md](calendar/AGENTS.md) |
-| [mail](mail/) | `com.metro.mail` | [AGENTS.md](mail/AGENTS.md) |
 | [messaging](messaging/) | `com.metro.messaging` | [AGENTS.md](messaging/AGENTS.md) |
 | [people](people/) | `com.metro.people` | [AGENTS.md](people/AGENTS.md) |
 | [dialer](dialer/) | `com.metro.dialer` | [AGENTS.md](dialer/AGENTS.md) |
-| [store](store/) | `com.metro.store` | [AGENTS.md](store/AGENTS.md) |
 | [settings](settings/) | `com.metro.settings` | [AGENTS.md](settings/AGENTS.md) |
 | [calculator](calculator/) | `com.metro.calculator` | [AGENTS.md](calculator/AGENTS.md) |
 | [clock](clock/) | `com.metro.clock` | [AGENTS.md](clock/AGENTS.md) |
 | [files](files/) | `com.metro.files` | [AGENTS.md](files/AGENTS.md) |
 | [news](news/) | `com.metro.news` | [AGENTS.md](news/AGENTS.md) |
 | [metron](metron/) | `com.metro.metron` | [AGENTS.md](metron/AGENTS.md) |
+
+## Dev-only (never released)
+
+| App | Package | AGENTS |
+|-----|---------|--------|
+| [testlab](testlab/) | `com.metro.testlab` | [AGENTS.md](testlab/AGENTS.md) |
+
+Listed in [`scripts/dev-only-apps.txt`](../scripts/dev-only-apps.txt): excluded from releases, `deploy/apks/`, version bumps, and the Hub catalog. Build / install on demand with `./scripts/deploy-suite.sh testlab`.
 
 ## Scaffold a new app
 

@@ -47,9 +47,20 @@ aapt = r"""$AAPT"""
 out = r"""$OUT"""
 tag_hint = r"""$TAG_HINT"""
 
+# Dev-only apps (scripts/dev-only-apps.txt) are never part of the Hub catalog.
+dev_only = set()
+dev_only_file = os.path.join(root, "scripts", "dev-only-apps.txt")
+if os.path.exists(dev_only_file):
+    for line in open(dev_only_file, encoding="utf-8"):
+        entry = line.split("#", 1)[0].strip()
+        if entry:
+            dev_only.add(entry)
+
 apps = []
 for apk in sorted(glob.glob(os.path.join(apk_dir, "*-debug.apk"))):
     name = os.path.basename(apk)
+    if name.removesuffix("-debug.apk") in dev_only:
+        continue
     badging = subprocess.check_output([aapt, "dump", "badging", apk], text=True, stderr=subprocess.DEVNULL)
     pkg = re.search(r"package: name='([^']+)'", badging)
     ver_name = re.search(r"versionName='([^']*)'", badging)

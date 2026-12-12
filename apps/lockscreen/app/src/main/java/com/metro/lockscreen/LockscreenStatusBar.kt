@@ -187,7 +187,7 @@ fun LockscreenGlanceBattery(
  * right cluster keeps a clock-width gap after battery so layout matches the Metro tray.
  *
  * Vertically: row height is the system status-bar / cutout band (same region as
- * `com.metro.statusbar`); icons are centered in that band.
+ * the shell status bar); icons are centered in that band.
  */
 @Composable
 fun LockscreenStatusBar(

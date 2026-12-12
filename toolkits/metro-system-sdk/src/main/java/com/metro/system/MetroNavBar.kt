@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.Intent
 
 /**
- * Shared spec for the Metro navigation bar overlay (`com.metro.navbar`).
+ * Shared spec for the Metro navigation bar overlay (owned by `com.metro.shell`).
  *
  * The navbar is drawn in a separate overlay window on top of the foreground app, so apps do not
  * receive it as a system window inset. Every app must instead reserve [HEIGHT_DP] of bottom space
@@ -19,7 +19,7 @@ import android.content.Intent
  */
 object MetroNavBar {
     /** Package that owns and renders the navigation bar overlay. */
-    const val PACKAGE = "com.metro.navbar"
+    const val PACKAGE = "com.metro.shell"
 
     /** Height of the visible three-key bar, in dp (scope.md §Navigation bar). */
     const val HEIGHT_DP = 48

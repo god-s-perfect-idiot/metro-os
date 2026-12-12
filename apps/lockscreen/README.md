@@ -18,7 +18,7 @@ biometric or credential authentication — those stay with the system.
 ## Permissions required
 
 1. **Accessibility service** (`LockscreenAccessibilityService`) — required to host a
-   `TYPE_ACCESSIBILITY_OVERLAY` above the system keyguard (same approach as volume/statusbar)
+   `TYPE_ACCESSIBILITY_OVERLAY` above the system keyguard (same approach as the shell's volume / status bar overlays)
 2. **Foreground service** (`FOREGROUND_SERVICE` / `SPECIAL_USE`) — listens for screen /
    keyguard state and attaches/removes the overlay
 3. **Notifications** (`POST_NOTIFICATIONS`) — needed for the full-screen-intent fallback that

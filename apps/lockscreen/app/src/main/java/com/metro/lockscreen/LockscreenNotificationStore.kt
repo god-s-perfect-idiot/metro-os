@@ -38,10 +38,7 @@ object LockscreenNotificationStore {
     /** Shell packages whose FGS notifications must not drive quick status. */
     private val ignoredPackages = setOf(
         "com.metro.launcher",
-        "com.metro.statusbar",
-        "com.metro.navbar",
-        "com.metro.notifications",
-        "com.metro.volume",
+        "com.metro.shell",
         "com.metro.lockscreen",
     )
 

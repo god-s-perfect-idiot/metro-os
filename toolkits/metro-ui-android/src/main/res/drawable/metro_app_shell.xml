@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shell glyph: outlined phone with a top (status) strip and a bottom (navigation) strip.
+     Scaled into the adaptive-icon safe zone (~70% of the 108dp canvas). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.82"
+        android:scaleY="0.82">
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M32,20h44v68h-44zM35.5,23.5h37v61h-37z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M35.5,23.5h37v8h-37z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M35.5,76.5h37v8h-37z" />
+    </group>
+</vector>

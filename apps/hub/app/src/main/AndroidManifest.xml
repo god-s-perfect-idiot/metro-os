@@ -18,10 +18,7 @@
         <package android:name="moe.shizuku.privileged.api" />
         <package android:name="com.metro.launcher" />
         <package android:name="com.metro.keyboard" />
-        <package android:name="com.metro.navbar" />
-        <package android:name="com.metro.statusbar" />
-        <package android:name="com.metro.notifications" />
-        <package android:name="com.metro.volume" />
+        <package android:name="com.metro.shell" />
         <package android:name="com.metro.lockscreen" />
         <package android:name="com.metro.browser" />
         <package android:name="com.metro.notes" />

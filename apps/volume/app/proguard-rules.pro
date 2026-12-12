@@ -1,1 +1,0 @@
-# Navbar ProGuard rules

@@ -31,7 +31,7 @@ install_app() {
 echo "==> install-shell: Tier 0 Metro Shell"
 
 # Order matters: launcher sets home, overlays depend on it
-for app in launcher statusbar notifications navbar volume lockscreen; do
+for app in launcher shell lockscreen; do
   install_app "$app"
 done
 
@@ -41,22 +41,15 @@ adb shell cmd package set-home-activity com.metro.launcher/.MainActivity >/dev/n
   && echo "OK  home: com.metro.launcher" \
   || echo "WARN  set-home-activity failed"
 
-adb shell appops set com.metro.statusbar SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1 \
-  && echo "OK  overlay: statusbar" \
-  || echo "WARN  overlay grant failed: statusbar"
-adb shell appops set com.metro.volume SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1 \
-  && echo "OK  overlay: volume" \
-  || echo "WARN  overlay grant failed: volume"
-adb shell appops set com.metro.notifications SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1 \
-  && echo "OK  overlay: notifications" \
-  || echo "WARN  overlay grant failed: notifications"
-adb shell pm grant com.metro.notifications android.permission.WRITE_SECURE_SETTINGS >/dev/null 2>&1 \
-  && echo "OK  WRITE_SECURE_SETTINGS: notifications (heads-up suppress)" \
+adb shell appops set com.metro.shell SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1 \
+  && echo "OK  overlay: shell" \
+  || echo "WARN  overlay grant failed: shell"
+adb shell pm grant com.metro.shell android.permission.WRITE_SECURE_SETTINGS >/dev/null 2>&1 \
+  && echo "OK  WRITE_SECURE_SETTINGS: shell (heads-up suppress)" \
   || echo "WARN  WRITE_SECURE_SETTINGS grant failed (device may require adb root / manual grant)"
 
 echo ""
-echo "Enable Volume accessibility (volume keys + overlay layer) from the Volume app setup screen."
-echo "Enable Notifications accessibility + notification access from the Notifications app setup screen."
+echo "Open the Shell app → permissions pivot: grant overlay, the Shell accessibility service, notification access, phone state and Bluetooth."
 echo "Enable Lock screen accessibility + Show lock screen toggle from the Lock screen app setup."
 echo "With Show notifications on, Metro sets heads_up_notifications_enabled=0 so stock peeks do not compete."
 echo ""

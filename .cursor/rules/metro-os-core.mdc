@@ -20,10 +20,11 @@ Read before any code change:
 - **Reference-first** — before building/scaffolding an app, prefill `apps/<name>/references/` (blueprint, `web-resources.md`, and a real WP8.1 capture in `images/` per blueprint page) or document each gap in `references/known-gaps.md`. Never start UI work against an empty `images/`. See `AGENTS.md` § Reference research (Phase 0).
 - **Verify before done** — `./scripts/verify-app.sh <name>` or `verify-toolkit.sh`
 - **Self-correct** up to 5 verify iterations; then postmortem and stop
+- **Dev-only apps never ship** — apps in `scripts/dev-only-apps.txt` (e.g. `testlab`) are excluded from releases, version bumps, `deploy/apks/`, and the Hub catalog. Never add them to release notes, `APP_ORDER` lists, or Hub sync maps. When the toolkit gains/changes a control, extend `apps/testlab` too.
 
 ## Build order
 
-toolkits → launcher → statusbar → notifications → navbar → Tier 1 apps → Tier 2 apps
+toolkits → launcher → shell → Tier 1 apps → Tier 2 apps
 
 ## Commit format
 

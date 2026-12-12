@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.Intent
 
 /**
- * Shared spec for the Metro status bar (system tray) overlay (`com.metro.statusbar`).
+ * Shared spec for the Metro status bar (system tray) overlay (owned by `com.metro.shell`).
  *
  * The status bar is drawn in a separate overlay window pinned to the top edge, on top of the
  * foreground app, so apps do not receive it as a system window inset. Any app that wants to change
@@ -17,7 +17,7 @@ import android.content.Intent
  */
 object MetroStatusBar {
     /** Package that owns and renders the status tray overlay. */
-    const val PACKAGE = "com.metro.statusbar"
+    const val PACKAGE = "com.metro.shell"
 
     /** Height of the WP8.1 system tray strip, in dp (scope.md § Status bar). */
     const val HEIGHT_DP = 32
@@ -84,7 +84,7 @@ object MetroStatusBar {
      */
     const val EXTRA_SHELL_FILL_UNDERLAY = "shell_fill_underlay"
 
-    /** [EXTRA_SHELL_FILL_OWNER] value used by `com.metro.notifications` toasts. */
+    /** [EXTRA_SHELL_FILL_OWNER] value used by the shell's notification toasts. */
     const val OWNER_NOTIFICATIONS = "notifications"
 
     /**
@@ -93,7 +93,7 @@ object MetroStatusBar {
      */
     const val OWNER_DIALOG = "dialog"
 
-    /** [EXTRA_SHELL_FILL_OWNER] value used by `com.metro.volume` HUD. Outranks notifications. */
+    /** [EXTRA_SHELL_FILL_OWNER] value used by the shell's volume HUD. Outranks notifications. */
     const val OWNER_VOLUME = "volume"
 
     /** Default tray color morph when [EXTRA_SHELL_FILL_DURATION_MS] is omitted. */

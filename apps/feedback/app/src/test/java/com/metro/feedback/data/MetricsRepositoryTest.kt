@@ -12,12 +12,12 @@ class MetricsRepositoryTest {
 
             Total RSS by process:
                 364,460K: com.metro.launcher (pid 1255 / activities)
-                 90,560K: com.metro.notifications (pid 20787)
+                 90,560K: com.metro.settings (pid 20787)
                  1,024K: com.android.systemui (pid 999)
 
             Total PSS by process:
                 277,623K: com.metro.launcher (pid 1255 / activities)
-                 45,231 kB: com.metro.statusbar (pid 1235)
+                 45,231 kB: com.metro.shell (pid 1235)
                  4,096 kB: com.metro.launcher:tile (pid 1236)
         """.trimIndent()
 
@@ -25,17 +25,17 @@ class MetricsRepositoryTest {
             dump = dump,
             metroPackages = setOf(
                 "com.metro.launcher",
-                "com.metro.statusbar",
-                "com.metro.notifications",
+                "com.metro.shell",
+                "com.metro.settings",
                 "com.metro.feedback",
             ),
         )
 
         // Prefers PSS section (skips RSS) and sums :tile into launcher.
         assertEquals((277623L + 4096L) * 1024L, parsed["com.metro.launcher"])
-        assertEquals(45231L * 1024L, parsed["com.metro.statusbar"])
+        assertEquals(45231L * 1024L, parsed["com.metro.shell"])
         // notifications only appeared under RSS — ignored when PSS section exists.
-        assertTrue(!parsed.containsKey("com.metro.notifications"))
+        assertTrue(!parsed.containsKey("com.metro.settings"))
         assertTrue(!parsed.containsKey("com.metro.feedback"))
     }
 

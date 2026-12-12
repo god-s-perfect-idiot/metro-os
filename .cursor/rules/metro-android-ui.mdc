@@ -26,6 +26,12 @@ MetroTheme(darkTheme = MetroPreferences.isDark, accent = MetroPreferences.accent
 
 - Noto Sans only for Metro chrome (never Roboto in system UI)
 - Min 15sp interactive text; page titles 64sp flush-left
+- **One text size for page content.** Row titles / toggle status 24sp (`ListItemTitle`); labels and
+  explanatory body copy 18sp (`ListItemSubtitle`); picker options 18sp (`Body`). Never override
+  `labelStyle` / `statusStyle` / `optionStyle` on `MetroToggleSwitch` / `MetroListPicker`, and never
+  use `MetroTextStyle.DialogBody` (16sp) for page rows, toggles, pickers or body copy — it exists
+  only for fixed-geometry overlay chrome (toasts, volume HUD, status tray, bubble timestamps).
+  Permission-style rows use exactly the same sizes as every other settings row.
 - **Page / hub / pivot titles never wrap** — one line, overflow off the right screen edge
   (no ellipsis). Use start inset only; never `padding(horizontal)` on a title. `MetroText`
   enforces this for `PageTitle` / `HubTitle` / `PivotTab`.

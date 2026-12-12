@@ -236,6 +236,9 @@ Build every complete app and collect suite APKs:
 ./scripts/build-apks.sh --release
 ```
 
+`build-apks.sh` skips dev-only apps (`scripts/dev-only-apps.txt`) and purges any
+stale `deploy/apks/<dev-only>-*.apk`, so the asset set is release apps only.
+
 Outputs land in `deploy/apks/`:
 
 - debug: `deploy/apks/<app>-debug.apk`
@@ -350,6 +353,13 @@ Tell the user:
 - Do not bump app versions without an explicit confirmed bump table.
 - Default bump is **minor**; use **major** only for full overhauls / huge updates
   (or when the user requests it).
+- **Dev-only apps never ship.** Apps in `scripts/dev-only-apps.txt` (currently
+  `testlab`, the Test Lab component gallery) are excluded from version bumps,
+  `build-apks.sh`'s default set, `deploy/apks/`, `hub-catalog.json`, and the Hub
+  Firestore sync. Never propose a bump for them, never attach their APK, and never
+  list them in release notes. Before `gh release create`, confirm none is staged:
+  `ls deploy/apks | grep -i -f <(grep -v '^#' scripts/dev-only-apps.txt | grep .)`
+  must print nothing.
 - Do not force-push or delete existing release tags.
 - Do not commit APKs; only attach from `deploy/apks/` (gitignored).
 - Do not commit `apps/hub/app/google-services.json` or `firebase/service-account.json`.

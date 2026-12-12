@@ -114,13 +114,13 @@ echo "OK  apk: $(basename "$APK_BUILD")"
 echo "==> install"
 adb install -r "$APK_DEPLOY"
 
-# Notifications replaces AOSP heads-up; grant overlay + secure-settings when installing that app.
-if [[ "$APP" == "notifications" ]]; then
+# Shell replaces AOSP heads-up; grant overlay + secure-settings when installing that app.
+if [[ "$APP" == "shell" ]]; then
   adb shell appops set "$PKG" SYSTEM_ALERT_WINDOW allow >/dev/null 2>&1 \
-    && echo "OK  overlay: notifications" \
-    || echo "WARN  overlay grant failed: notifications"
+    && echo "OK  overlay: shell" \
+    || echo "WARN  overlay grant failed: shell"
   adb shell pm grant "$PKG" android.permission.WRITE_SECURE_SETTINGS >/dev/null 2>&1 \
-    && echo "OK  WRITE_SECURE_SETTINGS: notifications" \
+    && echo "OK  WRITE_SECURE_SETTINGS: shell" \
     || echo "WARN  WRITE_SECURE_SETTINGS grant failed"
 fi
 

@@ -26,7 +26,7 @@ unlock (PIN / pattern / password) UI.
 ## WP8.1 rules
 
 - Lock surface is full-bleed (no Material cards / FABs)
-- Transparent Metro status tray over the fill (no opaque bar); hides `com.metro.statusbar` while up
+- Transparent Metro status tray over the fill (no opaque bar); hides the `com.metro.shell` status bar while up
 - Swipe **up** → system credential UI (WP: drag lock screen up)
 - Do **not** dismiss the keyguard until the user authenticates (biometric or system unlock)
 - Biometrics must remain usable while the Metro surface is visible

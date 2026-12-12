@@ -12,9 +12,12 @@
 #   ./scripts/build-apks.sh --release       # assembleRelease instead of debug
 #   ./scripts/build-apks.sh --continue-on-error
 #
+# Dev-only apps (scripts/dev-only-apps.txt, e.g. testlab) are NOT in the default set.
+# Name them explicitly to build them (debug only); they never write to deploy/apks/.
+#
 # Outputs (gitignored under deploy/):
 #   apps/<name>/deploy/app-debug.apk   (or app-release-unsigned.apk)
-#   deploy/apks/<name>-debug.apk       (suite collection copy)
+#   deploy/apks/<name>-debug.apk       (suite collection copy — released apps only)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -23,9 +26,9 @@ source "$ROOT/scripts/lib/metro-common.sh"
 
 # Same tier order as verify-all.sh
 APP_ORDER=(
-  launcher statusbar notifications navbar volume lockscreen
-  browser notes music
-  photos calendar mail messaging people dialer store settings calculator clock files hub widgets conversations feedback
+  launcher shell lockscreen
+  music
+  photos calendar messaging people dialer settings calculator clock files hub widgets conversations feedback
 )
 
 BUILD_VARIANT="debug"
@@ -47,7 +50,7 @@ while [[ $# -gt 0 ]]; do
       CONTINUE_ON_ERROR=1
       ;;
     -h|--help)
-      sed -n '2,18p' "$0"
+      sed -n '2,22p' "$0"
       exit 0
       ;;
     -*)
@@ -93,6 +96,8 @@ list_complete_apps() {
   for dir in "$ROOT"/apps/*/; do
     name="$(basename "$dir")"
     [[ "$name" == "_template" ]] && continue
+    # Dev-only apps (scripts/dev-only-apps.txt) are never part of the default/release set.
+    metro_is_dev_only_app "$name" && continue
     local known=0
     local ordered
     for ordered in "${APP_ORDER[@]}"; do
@@ -168,6 +173,21 @@ if [[ ${#APPS[@]} -eq 0 ]]; then
   exit 1
 fi
 
+# Dev-only apps are debug-only and must never reach a release build.
+for app in "${APPS[@]}"; do
+  if metro_is_dev_only_app "$app" && [[ "$BUILD_VARIANT" == "release" ]]; then
+    echo "ERROR: apps/$app is dev-only (scripts/dev-only-apps.txt) — --release builds are refused" >&2
+    exit 1
+  fi
+done
+
+# Purge stale dev-only copies from the release asset folder (gh release upload deploy/apks/*).
+if [[ "$LIST_ONLY" -eq 0 ]]; then
+  while IFS= read -r _dev; do
+    [[ -n "$_dev" ]] && rm -f "$ROOT/deploy/apks/${_dev}-"*.apk
+  done < <(metro_dev_only_apps)
+fi
+
 echo "==> build-apks: ${#APPS[@]} complete app(s) ($BUILD_VARIANT)"
 for app in "${APPS[@]}"; do
   echo "  - $app"
@@ -231,9 +251,15 @@ for app in "${APPS[@]}"; do
 
     mkdir -p "$app_dir/deploy"
     deploy_apk="$app_dir/deploy/$(apk_deploy_name)"
-    suite_apk="$SUITE_DIR/$(apk_suite_name "$app")"
     cp -f "$build_apk" "$deploy_apk"
-    cp -f "$build_apk" "$suite_apk"
+    if metro_is_dev_only_app "$app"; then
+      # Dev-only: keep the APK out of deploy/apks/ so release globs can never pick it up.
+      suite_apk="$deploy_apk"
+      echo "NOTE  $app is dev-only — APK kept in apps/$app/deploy/ (not in deploy/apks/)"
+    else
+      suite_apk="$SUITE_DIR/$(apk_suite_name "$app")"
+      cp -f "$build_apk" "$suite_apk"
+    fi
 
     size="$(wc -c < "$suite_apk" | tr -d ' ')"
     echo "OK  $app → $suite_apk ($size bytes)"

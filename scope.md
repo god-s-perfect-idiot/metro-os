@@ -2,7 +2,7 @@
 
 This is an Android app suite that aims to revitalize the Metro UI design language. The goal is a **1:1 recreation of the Windows Phone 8.1 (WP8.1) user experience on Android** — not a reinterpretation, not Material Design with Metro colors, not "inspired by." Every screen, transition, control, and system surface must match WP8.1 behavior and appearance as closely as Android platform constraints allow.
 
-The suite rewrites all necessary system and first-party apps in WP8.1 UX: launcher, status bar, navigation bar, browser, notes, music player, and more.
+The suite rewrites all necessary system and first-party apps in WP8.1 UX: launcher, shell (status bar, navigation bar, notifications, volume), music player, and more.
 
 ---
 
@@ -26,21 +26,16 @@ Each app is an independent Android project. Package name: `com.metro.<app>`.
 | App | Package | Role |
 |-----|---------|------|
 | **Launcher** | `com.metro.launcher` | Start screen, live tiles (fed by app tile widgets), app list, wallpaper, tile pinning |
-| **Status bar** | `com.metro.statusbar` | System tray overlay: clock, signal, battery, expandable indicators (tray strip only) |
-| **Notifications** | `com.metro.notifications` | WP8.1 toast banners; replaces Android heads-up (light overlay, like volume) |
-| **Navigation bar** | `com.metro.navbar` | Soft keys: Back, Start, Search; theme-colored bar; swipe-to-hide on supported layouts |
-| **Volume** | `com.metro.volume` | WP8.1 volume HUD overlay (ringer / media / call); hardware rocker → charcoal panel |
+| **Shell** | `com.metro.shell` | One app for every always-on overlay, with a Settings-style root (`settings` \| `permissions` pivots) and one permissions menu. Modules: **Status bar** (system tray overlay: clock, signal, battery, expandable indicators), **Navigation bar** (soft keys: Back, Start, Search; theme-colored bar; swipe-to-hide), **Notifications** (WP8.1 toast banners; replaces Android heads-up), **Volume** (WP8.1 volume HUD: ringer / media / call; hardware rocker → charcoal panel) |
 | **Lock screen** | `com.metro.lockscreen` | WP8.1 lock screen overlay above the system keyguard; swipe-up reveals system unlock; biometrics pass through |
 | **Keyboard** | `com.metro.keyboard` | WP8.1 SIP / Word Flow–style touch keyboard IME + keyboard settings |
 
-These apps form the **Metro Shell** (launcher, status bar, notifications, navigation bar, volume, lock screen) plus system input. Consumer apps assume the shell is installed and expose WP8.1-standard intents/contracts.
+These apps form the **Metro Shell** (launcher, shell overlays, lock screen) plus system input. Consumer apps assume the shell is installed and expose WP8.1-standard intents/contracts.
 
 ### Tier 1 — Core apps (first wave)
 
 | App | Package | Role |
 |-----|---------|------|
-| **Browser** | `com.metro.browser` | IE Mobile–style browser: address bar, tabs, favorites, reading view |
-| **Notes** | `com.metro.notes` | OneNote-style hub: notebooks, sections, pages; pivot navigation |
 | **Music** | `com.metro.music` | Xbox Music–style: artists/albums/songs pivots, now playing, playlists |
 
 ### Tier 2 — Extended suite (subsequent waves)
@@ -50,11 +45,9 @@ These apps form the **Metro Shell** (launcher, status bar, notifications, naviga
 | **Photos** | `com.metro.photos` | Hub + date/ album pivots |
 | **Camera** | `com.metro.camera` | WP8.1 Microsoft Camera viewfinder (Open Camera engine fork): photo / burst / video, left quick settings |
 | **Calendar** | `com.metro.calendar` | Agenda / day / month pivots |
-| **Mail** | `com.metro.mail` | Linked inboxes, conversation view |
 | **Messaging** | `com.metro.messaging` | SMS/MMS thread list |
 | **People** | `com.metro.people` | Contact hub, social integration surface |
 | **Phone** | `com.metro.dialer` | Call history, speed dial, dial pad, in-call UI |
-| **Store** | `com.metro.store` | App discovery shell (stub acceptable in v1) |
 | **Settings** | `com.metro.settings` | System settings mirroring WP8.1 settings hierarchy |
 | **Calculator** | `com.metro.calculator` | Portrait scientific calculator |
 | **Clock** | `com.metro.clock` | Alarms, world clock, timer, stopwatch pivots |
@@ -67,6 +60,22 @@ These apps form the **Metro Shell** (launcher, status bar, notifications, naviga
 | **Feedback** | `com.metro.feedback` | Suite feedback + diagnostics: pivot `feedback` (title, metro logcat attach, GitHub issue submit) and `metrics` (RAM / cache per metro app) |
 
 New apps are added only after they have an entry in this table and a folder scaffold under `apps/`.
+
+### Dev tooling — never released
+
+| App | Package | Role |
+|-----|---------|------|
+| **Test Lab** | `com.metro.testlab` | Developer-only component gallery: one section per shared `metro-ui-android` control, overlay, and animation, with live theme / accent / typeface / font-scale overrides. Installed by hand to verify the toolkit; **excluded from every release, Hub catalog, and version bump** (see [Dev-only apps](#dev-only-apps-never-released)) |
+
+#### Dev-only apps (never released)
+
+Apps listed in [`scripts/dev-only-apps.txt`](scripts/dev-only-apps.txt) are build-on-demand tools for the maintainer. They:
+
+- are **not** part of the default `build-apks.sh` / `deploy-suite.sh` sets and never write to `deploy/apks/` (the release asset folder);
+- are **not** bumped by `bump-app-version.sh` and never appear in a GitHub release, `hub-catalog.json`, or the Hub Firestore catalog;
+- may still be built, verified, and installed explicitly (`./scripts/build-apks.sh testlab`, `./scripts/deploy-suite.sh testlab`, `./scripts/verify-app.sh testlab`) — output stays in `apps/<name>/deploy/`.
+
+A dev-only app owns no shared suite art: its launcher icon is app-local and it has no `metro_app_*` glyph or `glyphFiles` entry.
 
 ---
 
@@ -88,10 +97,7 @@ metro-os/
 │   │   ├── deploy/          # Release APK/AAB output (gitignored)
 │   │   ├── AGENTS.md        # App-specific agent instructions
 │   │   └── README.md        # Build, run, verify commands
-│   ├── statusbar/
-│   ├── navbar/
-│   ├── browser/
-│   ├── notes/
+│   ├── shell/
 │   ├── music/
 │   └── …
 ├── references/              # Global WP8.1 assets (design PDFs, device profiles)
@@ -138,6 +144,7 @@ These rules are **non-negotiable** unless a documented Android platform limitati
 | Section header | 20sp Noto Sans SemiBold |
 | List item title | 24sp Noto Sans Regular |
 | List item subtitle | 18sp, 60% foreground opacity |
+| **One size for page text** | Every settings / list / form page uses the same sizes: row title & toggle status **24sp** (`ListItemTitle`), labels, explanatory copy, picker labels **18sp** (`ListItemSubtitle`), picker options **18sp** (`Body`). **Never** override `labelStyle` / `statusStyle` / `optionStyle` on toggles or pickers, and never use `DialogBody` (16sp) for page text. `DialogBody` is reserved for fixed-geometry overlay chrome (toasts, volume HUD, status tray, bubble timestamps) |
 | Text alignment | Flush left for all Latin scripts; respect RTL mirroring |
 | Font variety | Max **2 weights** per screen (e.g. SemiBold headers + Regular body) |
 | Decorative type | No shadows, outlines, or gradients on text |
@@ -213,7 +220,7 @@ Official **Windows Phone 8 / 8.1** 20-color set (Settings → start+theme → Ac
 
 #### Notifications (toasts)
 
-- Owned by `com.metro.notifications` — a light overlay like volume, not tray chrome and not Action Center
+- Owned by the notifications module of `com.metro.shell` — a light overlay like volume, not tray chrome and not Action Center
 - **Toast:** full-width accent bar below the status-bar / cutout inset (clears the notch); square app logo + one truncated line (no clock — the tray already shows time); tile-flip enter / reverse-flip exit; 3/5/10s timeout (setup ListPicker, default 5s); tap opens the app; swipe right dismisses
 - Overlay window is attached **only while** a toast is visible — never an always-on hit target
 - Stock Android heads-up is suppressed while the overlay service runs (`heads_up_notifications_enabled=0` when `WRITE_SECURE_SETTINGS` is granted)
@@ -410,9 +417,10 @@ Reusable scaffolding so animations and UX stay consistent across apps.
 | Nav bar color | `MetroPreferences` | Settings app writes |
 | Default launcher | Android `ROLE_HOME` | Launcher app |
 | Live tile content | App tile widget provider (`MetroTileContract`) | Each pin-capable app writes; launcher reads |
-| Status bar overlay | `SYSTEM_ALERT_WINDOW` | Status bar app |
-| Toast banners | `SYSTEM_ALERT_WINDOW` + notification listener | Notifications app |
-| Navigation bar injection | Accessibility service or `TYPE_NAVIGATION_BAR` overlay | Navbar app |
+| Status bar overlay | `SYSTEM_ALERT_WINDOW` + accessibility overlay | Shell app (status bar) |
+| Toast banners | `SYSTEM_ALERT_WINDOW` + notification listener | Shell app (notifications) |
+| Navigation bar injection | Accessibility service or `TYPE_NAVIGATION_BAR` overlay | Shell app (navigation bar) |
+| Volume HUD | `SYSTEM_ALERT_WINDOW` + accessibility key filter | Shell app (volume) |
 
 All apps register a `ThemeChangeReceiver` and re-render within **1 frame** of preference change.
 
@@ -526,9 +534,9 @@ All screenshot tests run against `lumia-925` profile unless app README specifies
 ```
 Phase 1: toolkits (metro-ui-android, metro-system-sdk, metro-test-harness)
     ↓
-Phase 2: Tier 0 shell (launcher → statusbar → navbar → volume → lockscreen → keyboard)
+Phase 2: Tier 0 shell (launcher → shell → lockscreen → keyboard)
     ↓
-Phase 3: Tier 1 apps (browser, notes, music) — parallel allowed
+Phase 3: Tier 1 apps (music) — parallel allowed
     ↓
 Phase 4: Tier 2 apps — parallel allowed per app isolation rules
 ```

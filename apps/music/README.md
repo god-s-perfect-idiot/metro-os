@@ -118,7 +118,7 @@ cd apps/music
 | Xbox Music Pass / OneDrive streaming catalog | Service shut down; no Xbox API | YouTube Music as streaming backend |
 | Official Xbox Music client APIs | None on Android | WebView Google sign-in + Innertube client for library/search/player |
 | SD Card as distinct Showing filter | Scoped storage | Fold into “on this device” |
-| System media volume HUD | Owned by `com.metro.volume` | Do not draw a second volume chrome |
+| System media volume HUD | Owned by the `com.metro.shell` volume module | Do not draw a second volume chrome |
 | Perfect Live Tile flips | Launcher owns tiles | Optional now-playing metadata broadcast later |
 | Direct stream URLs for a streamed track | GVS 403 past ~1 MiB without video-bound `pot=` + (for WEB) sig/n | Metrolist path: vendored `zemer-cipher` (sig + n-transform + remote player configs); WEB_REMIX first; video-bound `pot=` on URL, session pot on `/player`; UA replay via `YtStreamPlayback`. See `references/known-gaps.md` |
 

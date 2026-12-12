@@ -265,3 +265,23 @@ metro_require_agent_auth() {
 metro_timestamp_utc() {
   date -u +"%Y-%m-%dT%H:%M:%SZ"
 }
+
+# --- Dev-only apps (never released) -------------------------------------------------
+# Source of truth: scripts/dev-only-apps.txt. See scope.md § Dev-only apps.
+
+# Print one dev-only app name per line.
+metro_dev_only_apps() {
+  local file
+  file="$(metro_root)/scripts/dev-only-apps.txt"
+  [[ -f "$file" ]] || return 0
+  sed -e 's/#.*$//' -e 's/[[:space:]]*$//' -e 's/^[[:space:]]*//' "$file" | grep -v '^$' || true
+}
+
+# Exit 0 when <name> is a dev-only app (build on demand, never released).
+metro_is_dev_only_app() {
+  local name="$1" dev
+  while IFS= read -r dev; do
+    [[ "$dev" == "$name" ]] && return 0
+  done < <(metro_dev_only_apps)
+  return 1
+}

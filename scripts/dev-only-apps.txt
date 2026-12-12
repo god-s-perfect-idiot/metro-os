@@ -1,0 +1,13 @@
+# Dev-only apps: built and installed on demand by the maintainer, NEVER released.
+#
+# One app folder name per line (apps/<name>). Blank lines and # comments are ignored.
+#
+# Apps listed here are excluded from:
+#   - the default sets of build-apks.sh / deploy-suite.sh (explicit names still work)
+#   - deploy/apks/ (the GitHub release asset folder) — their APKs stay in apps/<name>/deploy/
+#   - bump-app-version.sh (no suite version bumps)
+#   - generate-hub-catalog.sh / sync-hub-firestore.sh (Hub catalog)
+#   - --release builds (refused)
+#
+# See scope.md § Dev-only apps and AGENTS.md hard rule 10.
+testlab

@@ -17,10 +17,10 @@ Agents implement pages, layout, and interactions exactly as described here. Scre
   - `ease of access`
   - `connected apps` — gallery / music live-tile package lists + conversation apps
   - `hidden apps` — multi-select which packages are omitted from the launcher app list
-  - `navigation bar` — launches `com.metro.navbar` MainActivity (soft-key overlay setup / permissions). Does **not** open Android Settings.
-  - `status bar` — launches `com.metro.statusbar` MainActivity (system tray overlay setup / permissions). Does **not** open Android Settings.
-  - `notifications` — launches `com.metro.notifications` MainActivity (toast banner setup / permissions). Does **not** open Android Settings.
-  - `volume` — launches `com.metro.volume` MainActivity (volume HUD setup / permissions). Does **not** open Android Settings.
+  - `navigation bar` — opens the `com.metro.shell` navigation bar page (soft-key overlay setup). Does **not** open Android Settings.
+  - `status bar` — opens the `com.metro.shell` status bar page (system tray overlay setup). Does **not** open Android Settings.
+  - `notifications` — opens the `com.metro.shell` notifications page (toast banner setup). Does **not** open Android Settings.
+  - `volume` — opens the `com.metro.shell` volume page (volume HUD setup). Does **not** open Android Settings.
   - `lock screen` — launches `com.metro.lockscreen` MainActivity (lock overlay setup / background). Does **not** open Android Settings.
   - `keyboard` — launches `com.metro.keyboard` MainActivity directly (WP8.1 Settings → keyboard lives in a separate APK; see keyboard README platform exceptions). Does **not** open Android Settings.
   - `extras+info`
@@ -172,4 +172,4 @@ Missing device captures for root / brightness / storage / extras+info → see [`
 - Sync my settings / Microsoft account
 - In-Settings application hubs (IE advanced, photos+camera auto-upload, people filter options, …) — applications pivot uses a shared app-detail page for all launchable packages
 - OS-level notification / background enforcement for third-party apps (requires privileged AppOps); toggles persist metro-os policy prefs
-- Launching the Android Settings app from any Settings page (suite apps such as `com.metro.keyboard`, `com.metro.navbar`, `com.metro.statusbar`, `com.metro.notifications`, `com.metro.volume`, and `com.metro.lockscreen` are allowed). Stock package-installer uninstall UI is not used.
+- Launching the Android Settings app from any Settings page (suite apps such as `com.metro.keyboard`, `com.metro.shell`, and `com.metro.lockscreen` are allowed). Stock package-installer uninstall UI is not used.

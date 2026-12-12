@@ -44,10 +44,7 @@ object MetroAppGlyphs {
     val Clock: Int get() = R.drawable.metro_app_clock
     val Files: Int get() = R.drawable.metro_app_files
     val Lockscreen: Int get() = R.drawable.metro_app_lockscreen
-    val Volume: Int get() = R.drawable.metro_app_volume
-    val Statusbar: Int get() = R.drawable.metro_app_statusbar
-    val Navbar: Int get() = R.drawable.metro_app_navbar
-    val Notifications: Int get() = R.drawable.metro_app_notifications
+    val Shell: Int get() = R.drawable.metro_app_shell
     val Launcher: Int get() = R.drawable.metro_app_launcher
     val Keyboard: Int get() = R.drawable.metro_app_keyboard
     val Hub: Int get() = R.drawable.metro_app_hub
@@ -77,10 +74,7 @@ object MetroAppGlyphs {
         "com.metro.clock" to R.drawable.metro_app_clock,
         "com.metro.files" to R.drawable.metro_app_files,
         "com.metro.lockscreen" to R.drawable.metro_app_lockscreen,
-        "com.metro.volume" to R.drawable.metro_app_volume,
-        "com.metro.statusbar" to R.drawable.metro_app_statusbar,
-        "com.metro.navbar" to R.drawable.metro_app_navbar,
-        "com.metro.notifications" to R.drawable.metro_app_notifications,
+        "com.metro.shell" to R.drawable.metro_app_shell,
         "com.metro.launcher" to R.drawable.metro_app_launcher,
         "com.metro.keyboard" to R.drawable.metro_app_keyboard,
         "com.metro.hub" to R.drawable.metro_app_hub,
